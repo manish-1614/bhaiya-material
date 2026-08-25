@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/*
+ * "Core Sample" design system — Bhaiya Material.
+ * Deep warm charcoal ground; every accent color is derived from one of the
+ * six materials the depot sells. Display type is condensed industrial,
+ * body is Inter, all numbers/prices/specs are JetBrains Mono (spec-sheet
+ * feel). Tokens defined here are referenced via Tailwind theme mapping
+ * below, e.g. bg-background, text-foreground, bg-mat-sand.
+ */
+:root {
+  --background: #1e1b16; /* deep warm charcoal — never pure black */
+  --foreground: #ede8dd; /* warm bone white */
+
+  --surface: #262219; /* raised panels / cards */
+  --surface-raised: #2e2921;
+  --border: #3a352b;
+  --muted: #a39a86;
+
+  --primary: #c79a5b; /* sand — action color */
+  --primary-hover: #d9ae70;
+
+  /* Material tokens (single source: src/lib/materials.ts) */
+  --mat-dust: #d9d2c0;
+  --mat-sand: #c79a5b;
+  --mat-chips: #6b6058;
+  --mat-boulder: #52504c;
+  --mat-brick: #a8462f;
+  --mat-cement: #adb0ac;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-mat-dust: var(--mat-dust);
+  --color-mat-sand: var(--mat-sand);
+  --color-mat-chips: var(--mat-chips);
+  --color-mat-boulder: var(--mat-boulder);
+  --color-mat-brick: var(--mat-brick);
+  --color-mat-cement: var(--mat-cement);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+}
+
+/* Dark glass header over the charcoal ground */
+.glass-header {
+  background-color: rgba(30, 27, 22, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Spec-sheet hairline grid for hero/section backgrounds */
+.construction-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
