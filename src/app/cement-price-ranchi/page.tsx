@@ -1,8 +1,8 @@
 import { db } from "@/db";
 import { materials } from "@/db/schema";
-import { eq, like } from "drizzle-orm";
+import { like } from "drizzle-orm";
 import Link from "next/link";
-import MaterialCard from "@/components/material-card";
+import MaterialCard, { type Material } from "@/components/material-card";
 
 export const revalidate = 60; // 1 min cache
 
@@ -13,7 +13,6 @@ export const metadata = {
 
 async function getCementMaterials() {
   try {
-    if (!db) return [];
     return await db
       .select()
       .from(materials)
@@ -25,40 +24,38 @@ async function getCementMaterials() {
 }
 
 export default async function CementPriceRanchiPage() {
-  const cementList = await cementListFallback();
-
-  async function cementListFallback() {
-    const list = await getCementMaterials();
-    if (list.length > 0) return list;
-    
-    // In case DB is not seeded yet during rendering
-    return [
-      {
-        id: "placeholder",
-        name: "Premium OPC Cement (Grade 53)",
-        unit: "bag" as const,
-        pricePerUnit: "420.00",
-        isAvailable: true,
-        imageUrl: null,
-        description: "High-grade cement suitable for structural concrete, columns, beams, and foundations.",
-      }
-    ] as any[];
-  }
+  const list = await getCementMaterials();
+  const cementList: Material[] =
+    list.length > 0
+      ? list
+      : [
+          // In case DB is not seeded yet during rendering
+          {
+            id: "placeholder",
+            name: "Premium OPC Cement (Grade 53)",
+            unit: "bag",
+            pricePerUnit: "420.00",
+            isAvailable: true,
+            imageUrl: null,
+            description:
+              "High-grade cement suitable for structural concrete, columns, beams, and foundations.",
+          },
+        ];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 flex-1">
       <article className="prose prose-stone lg:prose-lg max-w-none">
         <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl mb-4">
-          Cement Price in Ranchi — Today's Rates
+          Cement Price in Ranchi &mdash; Today&apos;s Rates
         </h1>
         
         <p className="text-lg text-stone-600 leading-relaxed">
           Looking for genuine, premium cement rates in Ranchi? The price of cement fluctuates regularly due to factory constraints, demand peaks, and fuel logistics. At **Bhaiya Material (Kadru)**, we provide transparent daily updates so builders and contractors get authentic wholesale prices without opacity.
         </p>
 
-        <h2 className="text-xl font-bold text-foreground mt-8 mb-4">Today's Live Cement Catalog</h2>
+        <h2 className="text-xl font-bold text-foreground mt-8 mb-4">Today&apos;s Live Cement Catalog</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
-          {cementList.map((cement: any) => (
+          {cementList.map((cement) => (
             <MaterialCard key={cement.id} material={cement} />
           ))}
         </div>

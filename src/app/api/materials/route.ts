@@ -11,7 +11,7 @@ export async function GET() {
       .where(eq(materials.isAvailable, true));
 
     return NextResponse.json({ data, error: null });
-  } catch (error: any) {
+  } catch (error) {
     console.error("GET /api/materials failed:", error);
     return NextResponse.json(
       { data: null, error: { message: "Failed to retrieve materials", code: "INTERNAL_ERROR" } },

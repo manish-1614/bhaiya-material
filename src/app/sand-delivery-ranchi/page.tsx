@@ -1,8 +1,8 @@
 import { db } from "@/db";
 import { materials } from "@/db/schema";
-import { eq, like } from "drizzle-orm";
+import { like } from "drizzle-orm";
 import Link from "next/link";
-import MaterialCard from "@/components/material-card";
+import MaterialCard, { type Material } from "@/components/material-card";
 
 export const revalidate = 60;
 
@@ -13,7 +13,6 @@ export const metadata = {
 
 async function getSandMaterials() {
   try {
-    if (!db) return [];
     return await db
       .select()
       .from(materials)
@@ -25,24 +24,23 @@ async function getSandMaterials() {
 }
 
 export default async function SandDeliveryRanchiPage() {
-  const sandList = await sandListFallback();
-
-  async function sandListFallback() {
-    const list = await getSandMaterials();
-    if (list.length > 0) return list;
-    
-    return [
-      {
-        id: "placeholder",
-        name: "River Sand (Washed)",
-        unit: "trolley" as const,
-        pricePerUnit: "6500.00",
-        isAvailable: true,
-        imageUrl: null,
-        description: "Coarse river sand, washed and screened to remove silt and clay. Perfect for concrete mixtures and plastering.",
-      }
-    ] as any[];
-  }
+  const list = await getSandMaterials();
+  const sandList: Material[] =
+    list.length > 0
+      ? list
+      : [
+          // In case DB is not seeded yet during rendering
+          {
+            id: "placeholder",
+            name: "River Sand (Washed)",
+            unit: "trolley",
+            pricePerUnit: "6500.00",
+            isAvailable: true,
+            imageUrl: null,
+            description:
+              "Coarse river sand, washed and screened to remove silt and clay. Perfect for concrete mixtures and plastering.",
+          },
+        ];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 flex-1">
@@ -57,7 +55,7 @@ export default async function SandDeliveryRanchiPage() {
 
         <h2 className="text-xl font-bold text-foreground mt-8 mb-4">Live Sand Pricing</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
-          {sandList.map((sand: any) => (
+          {sandList.map((sand) => (
             <MaterialCard key={sand.id} material={sand} />
           ))}
         </div>
