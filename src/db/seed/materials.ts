@@ -1,8 +1,18 @@
-import { db } from "../index";
-import { materials } from "../schema";
+import * as dotenv from "dotenv";
+import * as path from "path";
 
-// Seed the 6 core materials as defined in PRD Section 3.1 & 7
+// Seed the 6 core materials as defined in PRD Section 3.1 & 7.
+// Run from repo root: npx tsx src/db/seed/materials.ts
+//
+// NOTE: env must be configured before src/db/index.ts constructs its
+// client, and static imports are hoisted above this file's own code —
+// hence the dynamic imports inside seed().
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
+
 async function seed() {
+  const { db } = await import("../index");
+  const { materials } = await import("../schema");
+
   const defaultMaterials = [
     {
       name: "Ultratech Cement",
